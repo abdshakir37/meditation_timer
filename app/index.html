@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meditation</title>
+<meta name="description" content="A minimal meditation timer. Pick a duration, press Start; a tone plays when time is up.">
+<meta name="theme-color" content="#f3f2f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Meditation">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="modernist.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="app min" id="app" data-screen="set" data-theme="quiet">
+
+  <!-- ── Set ─────────────────────────────────────────────── -->
+  <section class="screen screen-set" aria-labelledby="set-title">
+    <header class="bar">
+      <h1 class="bar-title" id="set-title">Meditation</h1>
+      <button class="icon-btn" id="settings-btn" type="button" aria-label="Settings: theme and tone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></button>
+    </header>
+
+    <div class="hero">
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><circle class="ring-track" cx="150" cy="150" r="146"></circle><circle class="ring-arc" cx="150" cy="150" r="146" transform="rotate(-90 150 150)"></circle></svg>
+      <div class="hero-num" id="set-mins" aria-live="polite">20</div>
+      <div class="hero-unit">minutes</div>
+    </div>
+
+    <div class="grid" role="radiogroup" aria-label="Duration" id="mins-grid"></div>
+
+    <div class="tones" role="radiogroup" aria-label="End tone" id="tone-row"></div>
+
+    <button class="btn btn-primary big-btn" id="start-btn" type="button">
+        <span>Start</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+    </button>
+    <p class="note note-icon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+      <span>A tone plays when time is up — even with the screen off.</span>
+    </p>
+  </section>
+
+  <!-- ── Running ─────────────────────────────────────────── -->
+  <section class="screen screen-run" aria-labelledby="run-title">
+    <header class="bar">
+      <h1 class="bar-title" id="run-title">Meditation</h1>
+      <span class="bar-meta bar-live"><span class="live-dot" aria-hidden="true"></span>In session</span>
+    </header>
+
+    <div class="countdown">
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><circle class="ring-track" cx="150" cy="150" r="146"></circle><circle class="ring-arc" cx="150" cy="150" r="146" transform="rotate(-90 150 150)"></circle></svg>
+      <div class="label">Remaining</div>
+      <div class="countdown-num" id="remaining" role="timer" aria-live="off">20:00</div>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+      <div class="run-meta" id="run-meta">20 min · ends 0:00</div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="label label-sm">Set</div><div class="fact-val"><span id="run-mins">20</span> min</div></div>
+      <div class="fact"><div class="label label-sm">Ends at</div><div class="fact-val tnum" id="ends-at">0:00</div></div>
+    </div>
+
+    <button class="btn btn-secondary big-btn" id="end-btn" type="button">
+        <span>End</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16"></rect></svg>
+    </button>
+    <p class="note">You can lock your phone. The timer keeps running.</p>
+  </section>
+
+  <!-- ── Complete ────────────────────────────────────────── -->
+  <section class="screen screen-done" aria-labelledby="done-title">
+    <header class="bar bar-inverse">
+      <h1 class="bar-title" id="done-title">Meditation</h1>
+    </header>
+
+    <div class="hero hero-done">
+      <div class="hero-num" id="done-mins">20</div>
+      <div class="done-msg">minutes.<br>Session complete.</div>
+    </div>
+
+    <div class="done-actions">
+      <button class="done-btn done-btn-outline" id="replay-btn" type="button">Play tone</button>
+      <button class="done-btn done-btn-solid" id="done-btn" type="button">Done</button>
+    </div>
+  </section>
+
+  <!-- ── Settings sheet ─────────────────────────────────── -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-scrim" id="sheet-scrim"></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="sheet-title">Settings</h2>
+        <button class="sheet-close" id="sheet-close" type="button">Close</button>
+      </div>
+      <div class="label label-sm sheet-label">Theme</div>
+      <div class="sheet-list" role="radiogroup" aria-label="Theme" id="theme-list"></div>
+      <div class="label label-sm sheet-label">Tone</div>
+      <div class="sheet-list sheet-list-row" role="radiogroup" aria-label="Tone" id="sheet-tones"></div>
+    </div>
+  </div>
+
+  <!-- Plays the session: silence for the set time, then the tone.
+       Media playback keeps running on iOS while the screen is locked. -->
+  <audio id="session-audio" preload="none" playsinline></audio>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
