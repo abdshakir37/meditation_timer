@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-3e2bd166-a260-4544-a86d-fe2b1bcd4760/styles.css">
+<script src="_ds/modernist-3e2bd166-a260-4544-a86d-fe2b1bcd4760/_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--color-surface);font-family:var(--font-body);color:var(--color-text)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent-900)}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center;padding:48px 24px;box-sizing:border-box">
+
+  <div style="position:relative;width:390px;height:844px;flex:none;background:#000;border-radius:56px;padding:12px;box-sizing:content-box;box-shadow:var(--shadow-lg)">
+    <div style="position:relative;width:390px;height:844px;overflow:hidden;border-radius:44px;background:var(--color-bg)">
+
+      <sc-if value="{{ isSet }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column">
+          <div style="height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-weight:600;font-size:16px"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="width:18px;height:10px;background:var(--color-text)"></span><span style="width:24px;height:11px;border:1.5px solid var(--color-text);box-sizing:border-box;padding:1px"><span style="display:block;width:70%;height:100%;background:var(--color-text)"></span></span></span></div>
+          <div style="padding:16px 24px 12px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--color-text)">
+            <span style="font-weight:800;font-size:17px;letter-spacing:-0.01em">Meditation</span>
+            <span style="font-size:13px;color:var(--color-neutral-700)">Set time</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 20px">
+            <div style="font-weight:800;font-size:200px;line-height:0.8;letter-spacing:-0.06em;font-variant-numeric:tabular-nums;margin-left:-8px">{{ minsLabel }}</div>
+            <div style="font-size:20px;font-weight:600;margin-top:16px">minutes</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--color-text)">
+            <sc-for list="{{ cells }}" as="c" hint-placeholder-count="8">
+              <button onClick="{{ c.pick }}" disabled="{{ c.empty }}" style="height:84px;border:0;border-right:{{ c.br }};border-bottom:{{ c.bb }};background:{{ c.bg }};color:{{ c.fg }};font-family:var(--font-heading);font-weight:800;font-size:30px;text-align:left;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;border-radius:0">
+                <span style="font-variant-numeric:tabular-nums">{{ c.label }}</span>
+                <span style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase">{{ c.unit }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="padding:20px 24px 12px">
+            <button onClick="{{ start }}" class="btn btn-primary btn-block" style="height:60px;font-size:18px;font-weight:700;justify-content:space-between;display:flex;align-items:center;padding:0 20px;width:100%">
+              <span>Start</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+            </button>
+          </div>
+          <div style="padding:0 24px 30px;font-size:13px;color:var(--color-neutral-700);display:flex;gap:8px;align-items:center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+            <span>A tone plays when time is up — even with the screen off.</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRun }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column">
+          <div style="height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-weight:600;font-size:16px"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="width:18px;height:10px;background:var(--color-text)"></span><span style="width:24px;height:11px;border:1.5px solid var(--color-text);box-sizing:border-box;padding:1px"><span style="display:block;width:70%;height:100%;background:var(--color-text)"></span></span></span></div>
+          <div style="padding:16px 24px 12px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--color-text)">
+            <span style="font-weight:800;font-size:17px">Meditation</span>
+            <span style="font-size:13px;color:var(--color-accent-700);font-weight:600;display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:var(--color-accent)"></span>In session</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px">
+            <div style="font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-neutral-700);margin-bottom:12px">Remaining</div>
+            <div style="font-weight:800;font-size:116px;line-height:0.85;letter-spacing:-0.05em;font-variant-numeric:tabular-nums;margin-left:-4px">{{ remaining }}</div>
+            <div style="margin-top:32px;height:2px;background:var(--color-divider);position:relative"><div style="position:absolute;left:0;top:-1px;height:4px;width:{{ progressPct }};background:var(--color-accent)"></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--color-text)">
+            <div style="padding:16px 24px;border-right:2px solid var(--color-text)"><div style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-neutral-700)">Set</div><div style="font-size:24px;font-weight:800;margin-top:6px">{{ minsLabel }} min</div></div>
+            <div style="padding:16px 24px"><div style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-neutral-700)">Ends at</div><div style="font-size:24px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums">{{ endsAt }}</div></div>
+          </div>
+          <div style="padding:20px 24px 12px;border-top:2px solid var(--color-text)">
+            <button onClick="{{ end }}" class="btn btn-secondary btn-block" style="height:60px;font-size:18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;padding:0 20px;width:100%">
+              <span>End</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16"></rect></svg>
+            </button>
+          </div>
+          <div style="padding:0 24px 30px;font-size:13px;color:var(--color-neutral-700)">You can lock your phone. The timer keeps running.</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:var(--color-accent);color:#fff">
+          <div style="height:54px;display:flex;align-items:center;padding:0 32px;font-weight:600;font-size:16px">9:41</div>
+          <div style="padding:16px 24px 12px;border-bottom:2px solid #fff;font-weight:800;font-size:17px">Meditation</div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 32px">
+            <div style="font-weight:800;font-size:200px;line-height:0.8;letter-spacing:-0.06em;margin-left:-8px">{{ minsLabel }}</div>
+            <div style="font-size:40px;font-weight:800;line-height:1.05;margin-top:20px;letter-spacing:-0.02em">minutes.<br>Session complete.</div>
+          </div>
+          <div style="padding:20px 24px 12px;border-top:2px solid #fff;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <button onClick="{{ replay }}" style="height:60px;border:2px solid #fff;background:transparent;color:#fff;font-family:var(--font-body);font-size:16px;font-weight:700;text-align:left;padding:0 16px;cursor:pointer;border-radius:0" style-hover="background:rgba(255,255,255,0.12)">Play tone</button>
+            <button onClick="{{ done }}" style="height:60px;border:0;background:#fff;color:var(--color-text);font-family:var(--font-body);font-size:16px;font-weight:700;text-align:left;padding:0 16px;cursor:pointer;border-radius:0" style-hover="background:var(--color-accent-100)">Done</button>
+          </div>
+          <div style="height:30px"></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ unlock }}" style="position:absolute;inset:0;background:#0d0c0c;color:#fff;display:flex;flex-direction:column;cursor:pointer">
+          <div style="height:54px;display:flex;align-items:center;justify-content:center;padding-top:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect width="18" height="11" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+          <div style="text-align:center;font-size:18px;font-weight:600;margin-top:8px;opacity:0.85">{{ dateLabel }}</div>
+          <div style="text-align:center;font-size:96px;font-weight:700;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ clock }}</div>
+          <div style="flex:1"></div>
+          <sc-if value="{{ lockActivity }}" hint-placeholder-val="{{ false }}">
+            <div style="margin:0 12px 16px;background:var(--color-neutral-900);padding:16px 18px;border-top:4px solid var(--color-accent)">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;opacity:0.75"><span>Meditation · {{ minsLabel }} min</span><span>Ends {{ endsAt }}</span></div>
+              <div style="font-size:48px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;margin-top:6px">{{ remaining }}</div>
+              <div style="margin-top:12px;height:2px;background:rgba(255,255,255,0.25);position:relative"><div style="position:absolute;left:0;top:-1px;height:4px;width:{{ progressPct }};background:var(--color-accent)"></div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ lockDone }}" hint-placeholder-val="{{ false }}">
+            <div style="margin:0 12px 16px;background:var(--color-neutral-900);padding:14px 18px;display:flex;gap:14px;align-items:center">
+              <div style="width:38px;height:38px;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></div>
+              <div style="flex:1"><div style="font-size:15px;font-weight:700">Session complete</div><div style="font-size:14px;opacity:0.75;margin-top:2px">{{ minsLabel }} minutes of meditation</div></div>
+              <span style="font-size:12px;opacity:0.6">now</span>
+            </div>
+          </sc-if>
+          <div style="text-align:center;font-size:13px;opacity:0.5;padding-bottom:16px">Tap to unlock</div>
+        </div>
+      </sc-if>
+
+      <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:{{ homeBar }};pointer-events:none"></div>
+    </div>
+  </div>
+
+  <div style="width:300px;max-width:100%;display:flex;flex-direction:column;border-top:2px solid var(--color-text)">
+    <div style="padding:16px 0;font-weight:800;font-size:22px;border-bottom:2px solid var(--color-text)">Meditation Timer</div>
+    <div style="padding:16px 0;font-size:14px;line-height:1.5;color:var(--color-neutral-800);border-bottom:1px solid var(--color-divider)">Pick a duration, press Start. The countdown runs to zero, then a tone plays. End stops the session early.</div>
+    <div style="padding:16px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--color-divider)">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-neutral-700)">Prototype controls</div>
+      <button onClick="{{ toggleLock }}" class="btn btn-secondary" style="justify-content:flex-start;display:flex;gap:10px;align-items:center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>{{ lockLabel }}</span>
+      </button>
+      <div style="font-size:13px;color:var(--color-neutral-700)">Demo speed: {{ speedLabel }} (change in Tweaks)</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;demoSpeed&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;10&quot;,&quot;60&quot;],&quot;default&quot;:&quot;60&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;tone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;bell&quot;,&quot;bowl&quot;,&quot;chime&quot;],&quot;default&quot;:&quot;bell&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Sound&quot;}}">
+class Component extends DCLogic {
+  state = { screen: 'set', mins: 20, startAt: 0, endAt: 0, now: Date.now(), locked: false };
+  componentDidMount() { this.t = setInterval(() => this.tick(), 200); }
+  componentWillUnmount() { clearInterval(this.t); }
+  speed() { return Number(this.props.demoSpeed ?? 60) || 1; }
+  tick() {
+    const now = Date.now();
+    if (this.state.screen === 'run' && now >= this.state.endAt) { this.setState({ screen: 'done', now }); this.playTone(); }
+    else this.setState({ now });
+  }
+  playTone() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ac = this.ac || new AC();
+      const ac = this.ac; if (ac.state === 'suspended') ac.resume();
+      const kind = this.props.tone ?? 'bell';
+      const base = { bell: 528, bowl: 220, chime: 880 }[kind] || 528;
+      const partials = kind === 'bowl' ? [1, 2.71, 5.1] : kind === 'chime' ? [1, 2, 3] : [1, 2.4, 3.9];
+      const strikes = kind === 'chime' ? 3 : 2;
+      for (let s = 0; s < strikes; s++) {
+        const t0 = ac.currentTime + s * (kind === 'chime' ? 0.6 : 2.2);
+        partials.forEach((p, i) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine'; o.frequency.value = base * p;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.25 / (i + 1), t0 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + (kind === 'bowl' ? 6 : 3.5) / (i + 1));
+          o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 6);
+        });
+      }
+    } catch (e) {}
+  }
+  fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  clockStr(d) { let h = d.getHours() % 12 || 12; return h + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  renderVals() {
+    const { screen, mins, startAt, endAt, now, locked } = this.state;
+    const sp = this.speed();
+    const opts = [10, 15, 20, 30, 40, 50, 60];
+    const cells = [...opts, null].map((m, i) => {
+      const sel = m === mins;
+      return {
+        label: m == null ? '' : String(m), unit: m == null ? '' : 'min', empty: m == null,
+        bg: sel ? 'var(--color-accent)' : 'transparent', fg: sel ? '#fff' : 'var(--color-text)',
+        br: i % 4 === 3 ? '0' : '2px solid var(--color-text)',
+        bb: i < 4 ? '2px solid var(--color-text)' : '0',
+        pick: () => m && this.setState({ mins: m }),
+      };
+    });
+    const total = mins * 60000;
+    const remMs = screen === 'run' ? (endAt - now) * sp : screen === 'done' ? 0 : total;
+    const pct = Math.min(100, Math.max(0, (1 - remMs / total) * 100));
+    // AudioContext must be created inside a user gesture for the end tone to play
+    const unlockAudio = () => { try { const AC = window.AudioContext || window.webkitAudioContext; this.ac = this.ac || new AC(); this.ac.resume(); } catch (e) {} };
+    return {
+      isSet: screen === 'set', isRun: screen === 'run', isDone: screen === 'done',
+      cells, minsLabel: String(mins),
+      remaining: this.fmt(remMs), progressPct: pct.toFixed(2) + '%',
+      endsAt: this.clockStr(new Date(startAt + total)),
+      start: () => { unlockAudio(); const n = Date.now(); this.setState({ screen: 'run', startAt: n, endAt: n + total / sp, now: n }); },
+      end: () => this.setState({ screen: 'set' }),
+      done: () => this.setState({ screen: 'set', locked: false }),
+      replay: () => this.playTone(),
+      locked, lockActivity: locked && screen === 'run', lockDone: locked && screen === 'done',
+      unlock: () => this.setState({ locked: false }),
+      toggleLock: () => { unlockAudio(); this.setState({ locked: !locked }); },
+      lockLabel: locked ? 'Wake screen' : 'Simulate screen off',
+      clock: this.clockStr(new Date(now)),
+      dateLabel: new Date(now).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
+      homeBar: locked || screen === 'done' ? '#fff' : 'var(--color-text)',
+      speedLabel: sp === 1 ? 'real time' : '×' + sp,
+    };
+  }
+}
+</script>
+</body>
+</html>
